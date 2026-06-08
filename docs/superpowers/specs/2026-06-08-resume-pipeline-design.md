@@ -88,13 +88,35 @@ Apply the ATS keyword analysis rules from `resume-builder` SKILL.md:
 
 | Keyword type | Action |
 |---|---|
-| Phrasing mismatch (same skill, different words) | Auto-fix in-place wherever the term appears |
-| Hard skill — confirmed in base CV | Add to Skills section + most relevant bullet |
-| Hard skill — NOT in base CV | **Skip entirely** — never fabricate |
-| Soft skill (collaboration, ownership, etc.) | Weave into the single most natural existing bullet |
-| Exact job title | Place in header tagline + summary opening sentence only |
+| Phrasing mismatch (same skill, different words) | Propose fix in-place |
+| Hard skill — confirmed in base CV | Propose adding to Skills section + most relevant bullet |
+| Hard skill — NOT in base CV | List as SKIPPED — never propose adding |
+| Soft skill (collaboration, ownership, etc.) | Propose weaving into single most natural existing bullet |
+| Exact job title | Propose placement in header tagline + summary opening sentence |
 
-Produce a changelog: a short list of every keyword added/changed and where it was placed. This is returned to the user at the end.
+**Present all proposals to the user and wait for confirmation before generating.** Format:
+
+```
+Proposed changes for [Company] — [Job Title]:
+
+SAFE FIXES (phrasing only):
+  1. "Microservices" → "Microservices Architecture" in Skills + 2 bullets
+  2. "CI/CD" → "CI/CD Pipelines" in Skills
+
+ADDITIONS (confirmed in your background):
+  3. Add "Azure Service Bus" to Skills > Messaging
+  4. Weave "cross-functional collaboration" into Godel bullet 3
+
+JOB TITLE:
+  5. "Senior .NET Engineer" in header tagline + summary opening
+
+SKIPPED (not in your background — will not be added):
+  - Domain-Driven Design — marked as "plus", not confirmed
+
+Shall I proceed with all of these? Or let me know which to skip or adjust.
+```
+
+Wait for user reply. Apply only confirmed changes. If user says "yes" or "go ahead", apply all proposed items.
 
 **Step 4 — Generate tailored `.docx`**
 
