@@ -1,0 +1,11 @@
+@host = http://localhost:5124
+
+GET {{host}}/api/teams
+###
+GET {{host}}/api/teams/26/squad
+###
+GET {{host}}/api/fixtures/worldcup
+###
+GET {{host}}/api/fixtures/friendlies
+###
+GET {{host}}/api/news
