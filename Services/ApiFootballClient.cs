@@ -26,9 +26,8 @@ public class ApiFootballClient
     public async Task<IReadOnlyList<FixtureDto>> GetWorldCupFixturesAsync() =>
         ApiFootballParser.ParseFixtures(await GetAsync("fixtures?league=1&season=2026"));
 
-    public async Task<IReadOnlyList<FixtureDto>> GetFriendliesAsync(IReadOnlySet<int> participantIds) =>
-        ApiFootballParser.FilterByTeams(
-            ApiFootballParser.ParseFixtures(await GetAsync("fixtures?league=10&season=2026")), participantIds);
+    public async Task<IReadOnlyList<FixtureDto>> GetFriendliesAsync2026() =>
+        ApiFootballParser.ParseFixtures(await GetAsync("fixtures?league=10&season=2026"));
 
     private async Task<string> GetAsync(string path)
     {

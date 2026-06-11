@@ -69,7 +69,4 @@ public static class ApiFootballParser
         team.GetProperty("name").GetString()!,
         team.GetProperty("logo").GetString() ?? "",
         goals.ValueKind == JsonValueKind.Number ? goals.GetInt32() : null);
-
-    public static IReadOnlyList<FixtureDto> FilterByTeams(IReadOnlyList<FixtureDto> fixtures, IReadOnlySet<int> teamIds) =>
-        fixtures.Where(f => teamIds.Contains(f.Home.Id) || teamIds.Contains(f.Away.Id)).ToList();
 }
